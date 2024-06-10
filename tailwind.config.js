@@ -1,0 +1,37 @@
+module.exports = {
+  mode: "jit",
+  content: ["./src/**/**/*.{js,ts,jsx,tsx,html,mdx}", "./src/**/*.{js,ts,jsx,tsx,html,mdx}"],
+  darkMode: "class",
+  theme: {
+    screens: { md: { max: "1050px" }, sm: { max: "550px" } },
+    extend: {
+      colors: {
+        gray: {
+          50: "#fff9f5",
+          300: "#dbdbdb",
+          400: "#c4c4c4",
+          600: "#787878",
+          700: "#626262",
+          900: "#191919",
+          "50_01": "#fff9f6",
+          "50_02": "#f9fdff",
+          "600_02": "#6e6e6e",
+          "600_01": "#7b7b7b",
+          "400_01": "#c0c0c0",
+        },
+        deep_orange: { 50: "#fbeee6", 300: "#e29068", 400: "#ff8b46", 900: "#883301" },
+        blue_gray: { 600: "#406f85", "100_01": "#d6d6d6", "300_33": "#91aebb33" },
+        orange: { A700: "#fd650b" },
+        yellow: { 50: "#fff7f0" },
+        red: { 100: "#ffe0ce", "100_01": "#ecd6c8" },
+        white: { A700: "#ffffff" },
+        black: { A700_01: "#000000" },
+        black_600: "#656d76",
+        gray_shadow: "#00000029",
+      },
+      boxShadow: { xs: "0 30px 30px 0 #91aebb33", sm: "0 0 13px 5px #00000029" },
+      fontFamily: { manrope: "Manrope", markoone: "Marko One", opensans: "Open Sans" },
+    },
+  },
+  plugins: [require("@tailwindcss/forms")],
+};
