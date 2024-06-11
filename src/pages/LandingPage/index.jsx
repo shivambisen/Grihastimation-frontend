@@ -56,7 +56,7 @@ export default function LandingPagePage() {
 
   useEffect(() => {
     // Fetch city options from the API
-    fetch("http://localhost:3001/getcity")
+    fetch("https://grihastimation-backend.onrender.com/getcity")
       .then((response) => response.json())
       .then((data) => setCityOptions(data))
       .catch((error) => console.error("Error fetching city data:", error));
@@ -66,7 +66,7 @@ export default function LandingPagePage() {
 
   const handleSubmit = () => {
     console.log(inputData)
-    fetch("http://localhost:3001/getprice", {
+    fetch("https://grihastimation-backend.onrender.com/getprice", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
