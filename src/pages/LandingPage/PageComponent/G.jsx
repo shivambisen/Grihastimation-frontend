@@ -13,7 +13,7 @@ const  G_0 = ({requestData}) => {
 
     </div>
     <div className="distribution-mid_G">
-      <img src={G} className='hpuse img' alt="" />
+      <img src={G}  alt="" />
     </div>
     <div className="distribution-right_G">
       <p>Cost of RCC Roofing and Terracing : {data.Roofing.toLocaleString('en-IN')+" INR"} </p>

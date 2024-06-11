@@ -17,20 +17,15 @@ const  G_1 = ({requestData}) => {
           </div>
           <div className="distribution-mid_G_1">
           <div style={{ 
-              width: '700px',  // Assuming you want the full width of the image
-              height: '400px', // Height of the cropped portion you want to show
+              width: 'auto',  // Assuming you want the full width of the image
+              height: 'auto', // Height of the cropped portion you want to show
               overflow: 'hidden', 
               position: 'relative' 
             }}>
               <Img 
                 src={G1} 
                 alt="" 
-                style={{ 
-                  width: '900px', 
-                  height: '400px', 
-                  position: 'absolute',
-                  top: '0'
-                }} 
+               
               />
             </div>
           </div>

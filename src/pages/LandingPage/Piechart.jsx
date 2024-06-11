@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Chart, BarElement, CategoryScale, LinearScale, Tooltip, Legend } from 'chart.js';
 import { Bar } from 'react-chartjs-2';
 
@@ -8,6 +8,38 @@ const StackedBarChart = ({ requestData }) => {
 
   const data = requestData;
   const chartRef = useRef(null);
+  let tooltipfont =18;
+  let Sizex =18;
+  let Sizey =18;
+  let tooltiptitle =18;
+  let tooltipfooter =18;
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 550);
+  const [isTab, setIsTab] = useState(window.innerWidth < 755 && window.innerWidth > 550);
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 550);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+  useEffect(() => {
+    const handleResize = () => setIsTab(window.innerWidth < 755 && window.innerWidth > 550);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  if(isMobile){
+    tooltipfont=6.5;
+    Sizex=12;
+    Sizey=10;
+    tooltiptitle=6.5;
+    tooltipfooter=7;
+  }
+  if(isTab){
+    tooltipfont=11;
+    Sizex=10;
+    Sizey=9;
+    tooltiptitle=12;
+    tooltipfooter=12;
+  }
 
   const chartData = {
     labels: ['Material', 'Labour', 'Fitting & Fixture', 'Other Expenses'],
@@ -255,6 +287,7 @@ const StackedBarChart = ({ requestData }) => {
     ]
   };
 
+
   const options = {
     plugins: {
       legend: {
@@ -262,13 +295,13 @@ const StackedBarChart = ({ requestData }) => {
       },
       tooltip: {
         callbacks: {
-          label: function(context) {
+          label: function (context) {
             let label = context.dataset.label || '';
             if (label) {
               label += ': ';
             }
             if (context.raw !== null && context.raw !== 0) { // Exclude zero values
-              label += new Intl.NumberFormat('en-IN').format(context.raw)+" INR";
+              label += new Intl.NumberFormat('en-IN').format(context.raw) + " INR";
             } else {
               label = ''; // If value is zero, set label to empty string
             }
@@ -281,15 +314,17 @@ const StackedBarChart = ({ requestData }) => {
         },
         mode: 'index',
         intersect: false,
+        
         bodyFont: {
-          size: 17 // Font size for tooltip body
+          size: tooltipfont // Font size for tooltip body
         },
         titleFont: {
-          size: 18 // Font size for tooltip title
+          size: tooltiptitle // Font size for tooltip title
         },
         footerFont: {
-          size: 18 // Font size for tooltip footer
-        }
+          size: tooltipfooter // Font size for tooltip footer
+        },
+        
       },
       title: {
         display: true,
@@ -304,7 +339,7 @@ const StackedBarChart = ({ requestData }) => {
         stacked: true,
         ticks: {
           font: {
-            size: 18 // Font size for x-axis labels
+            size: Sizex // Font size for x-axis labels
           }
         }
       },
@@ -312,11 +347,11 @@ const StackedBarChart = ({ requestData }) => {
         stacked: true,
         ticks: {
           font: {
-            size: 18 // Font size for y-axis labels
+            size: Sizey // Font size for y-axis labels
           }
         }
       }
-    },
+    }
   };
   
 

@@ -56,7 +56,7 @@ export default function LandingPagePage() {
 
   useEffect(() => {
     // Fetch city options from the API
-    fetch("https://grihastimation-backend.onrender.com/getcity")
+    fetch("http://localhost:3001/getcity")
       .then((response) => response.json())
       .then((data) => setCityOptions(data))
       .catch((error) => console.error("Error fetching city data:", error));
@@ -66,7 +66,7 @@ export default function LandingPagePage() {
 
   const handleSubmit = () => {
     console.log(inputData)
-    fetch("https://grihastimation-backend.onrender.com/getprice", {
+    fetch("http://localhost:3001/getprice", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -200,7 +200,7 @@ export default function LandingPagePage() {
                 </Tabs>
               </div>
             </div>
-            <Img src="images/img_image.png" alt="main image" className="h-[700px] w-[46%] object-cover md:w-full" />
+            <Img src="images/img_image.png" alt="main image" className="h-[700px] w-[46%] object-cover md:w-full hero-img" />
           </div>
         </div>
 
@@ -219,7 +219,7 @@ export default function LandingPagePage() {
                 The cost of construction is broken down into various categories. Here is a detailed breakdown of the cost of different materials,labour,utilities,etc.
               </Text>
             
-            <div className="w-full rounded-[20px] bg-red-100 px-[50px] py-[73px] md:p-5">
+            <div className="w-full rounded-[20px] bg-red-100 px-[50px] py-[73px] md:p-6 ">
               <div className="flex flex-col items-start gap-[49px]">
                 <div className="flex flex-col gap-[15px] self-stretch">
                   <Heading size="5xl" as="h2" className="leading-[140%] tracking-[-0.72px]">
@@ -227,16 +227,16 @@ export default function LandingPagePage() {
                     Total = {requestData.total.toLocaleString('en-IN')} INR
                   </Heading>
                 </div>
-                {requestData && <Piechart requestData={requestData} />}
+                {requestData && <Piechart requestData={requestData} className='piechart'/>}
               </div>
             </div>
           </div>
             
           )}
           </div>
-          <div className="">
+          
           {requestData && <MaterialBreakdown requestData={requestData} />}
-          </div>
+          
         
 
         

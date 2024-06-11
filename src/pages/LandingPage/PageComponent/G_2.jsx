@@ -1,5 +1,6 @@
 import React from 'react'
 import G2 from '../../../assets/GG 2.png'
+import {Img} from '../../../components'
 
 const  G_2 = ({requestData}) => {
 
@@ -13,8 +14,18 @@ const  G_2 = ({requestData}) => {
 
     </div>
     <div className="distribution-mid_G_2">
-      <img src={G2} className='hpuse img' alt="" />
-    </div>
+    <div style={{ 
+              width: 'auto',  // Assuming you want the full width of the image
+              height: 'auto', // Height of the cropped portion you want to show
+              overflow: 'hidden', 
+              position: 'relative' 
+            }}>
+              <Img 
+                src={G2} 
+                alt="" 
+               
+              />
+            </div>    </div>
     <div className="distribution-right_G_2">
       
       <p>Cost of RCC Roofing and Terracing : {data.Roofing.toLocaleString('en-IN')+" INR"} </p>
