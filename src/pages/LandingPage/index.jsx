@@ -7,6 +7,7 @@ import MaterialBreakdown from "./MaterialBreakdown";
 import Piechart from "./Piechart";
 import Distribution from "./PageComponent/Distribution";
 import { useNavigate } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react"
 
 
 import { TabPanel, TabList, Tab, Tabs } from "react-tabs";
@@ -262,7 +263,7 @@ export default function LandingPagePage() {
         </div>
         )}
         <div className="line"></div>
-
+        <Analytics />
         {/* footer section */}
         <Footer />
       </div>
