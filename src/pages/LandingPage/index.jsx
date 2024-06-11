@@ -90,7 +90,7 @@ export default function LandingPagePage() {
   return (
     <>
       <Helmet>
-        <title>Grahastimation</title>
+        <title>Grihastimation</title>
         <meta
           name="description"
           content="Discover your perfect home with our extensive property listings. Whether you're looking to buy, sell, or rent, find the best deals on residential, commercial, and industrial properties. Start your search and enjoy a simple, secure real estate experience."

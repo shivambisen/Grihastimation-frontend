@@ -27,11 +27,11 @@ const StackedBarChart = ({ requestData }) => {
   }, []);
 
   if(isMobile){
-    tooltipfont=6.5;
+    tooltipfont=6;
     Sizex=12;
     Sizey=10;
-    tooltiptitle=6.5;
-    tooltipfooter=7;
+    tooltiptitle=6;
+    tooltipfooter=6;
   }
   if(isTab){
     tooltipfont=11;
