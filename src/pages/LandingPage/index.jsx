@@ -66,7 +66,7 @@ export default function LandingPagePage() {
   const inputData = { city: selectedCity , storey: storey.value, area: area, unit: unit.value}
 
   const handleSubmit = () => {
-    console.log(inputData)
+    
     fetch("https://grihastimation-backend.onrender.com/getprice", {
       method: "POST",
       headers: {
@@ -76,7 +76,7 @@ export default function LandingPagePage() {
     })
       .then((response) => response.json())
       .then((data) => {
-        console.log("Success:", data);
+        
         setRequestData(data);
         if (costBreakdownRef.current) {
           costBreakdownRef.current.scrollIntoView({ behavior: 'smooth' });
