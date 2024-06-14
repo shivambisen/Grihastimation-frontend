@@ -11,6 +11,7 @@ import { Analytics } from "@vercel/analytics/react"
 
 
 import { TabPanel, TabList, Tab, Tabs } from "react-tabs";
+import { number } from "prop-types";
 
 
 const dropDownOptions = [
@@ -27,7 +28,11 @@ const dropDownOptions_2 = [
 ];
 
 export default function LandingPagePage() {
-  const [area,setArea]=useState('')
+
+  const [g,setG]=useState('')
+  const [g1,setG1]=useState('')
+  const [g2,setG2]=useState('')
+  const [g3,setG3]=useState('')
   const [cityOptions, setCityOptions] = useState([]);
   const [selectedCity, setSelectedCity] = useState("");
   const [storey, setStorey] = useState("Single Storey");
@@ -37,10 +42,25 @@ export default function LandingPagePage() {
 
   const navigate = useNavigate();
 
-  const handleAreaChange = (e) => {
-    setArea(e.target.value);
-    console.log(area)
+
+  const handleGChange = (e) => {
+    setG(e.target.value);
+   
+    
   };
+  const handleG1Change = (e) => {
+    setG1(e.target.value);
+    
+  };
+  const handleG2Change = (e) => {
+    setG2(e.target.value);
+    
+  };
+  const handleG3Change = (e) => {
+    setG3(e.target.value);
+    
+  };
+ 
 
   const handleCityChange = (city) => {
     setSelectedCity(city);
@@ -48,26 +68,47 @@ export default function LandingPagePage() {
 
   const handleStoreyChange = (storey) => {
     setStorey(storey);
+    
   };
 
   const handleUnitChange = (unit) => {
     setUnit(unit);
+   
   };
+ 
+
   
+  
+
 
   useEffect(() => {
     // Fetch city options from the API
-    fetch("https://grihastimation-backend.onrender.com/getcity")
+    fetch("http://localhost:3001/getcity")
       .then((response) => response.json())
       .then((data) => setCityOptions(data))
       .catch((error) => console.error("Error fetching city data:", error));
   }, []);
+    let area =0
+  if(storey.value == "Single Storey"){
+     area = parseInt(g) 
+  }
+  else if(storey.value =="Double Storey"){
+    area = parseInt(g) + parseInt(g1) 
+  }
+  else if(storey.value =="Triple Storey"){
+    area = parseInt(g) + parseInt(g1) + parseInt(g2) 
+  }
+  else if(storey.value =="Four Storey"){
+    area = parseInt(g) + parseInt(g1) + parseInt(g2) + parseInt(g3)
+  }
 
+ 
   const inputData = { city: selectedCity , storey: storey.value, area: area, unit: unit.value}
 
   const handleSubmit = () => {
     
-    fetch("https://grihastimation-backend.onrender.com/getprice", {
+    
+    fetch("http://localhost:3001/getprice", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -157,14 +198,15 @@ export default function LandingPagePage() {
                               className="gap-px border border-solid border-blue_gray-100_01 font-semibold !text-gray-600_02 sm:pr-5"
                               onChange={handleStoreyChange}
                             />
-                            <div className="flex justify-between">
+                           {storey.value !=="Single Storey" && storey.value !=="Double Storey" && storey.value !=="Triple Storey" && storey.value !=="Four Storey" && (
+                             <div className="flex justify-between">
                                 <input
                                   shape="round"
                                   type="number"
                                   name="Type Input"
                                   placeholder="Area"
-                                  value={area}
-                                  onChange={handleAreaChange}
+                                  value={g}
+                                  onChange={handleGChange}
                                   style={{border:"1px solid grey", padding:'1.5%', fontSize:'20px', borderRadius:'10px'}}
                                   className="w-2/3 mr-2"
                                 />
@@ -180,7 +222,182 @@ export default function LandingPagePage() {
                                   className="border border-solid border-blue_gray-100_01 font-semibold !text-gray-600_02 sm:pr-5 w-1/3 ml-2"
                                   onChange={handleUnitChange} 
                                 />
-                             </div>
+                             </div>) } 
+
+                             {storey.value =="Single Storey" &&(
+                             <div className="flex justify-between">
+                                <input
+                                  shape="round"
+                                  type="number"
+                                  name="Type Input"
+                                  placeholder="Ground Floor Area"
+                                  value={g}
+                                  onChange={handleGChange}
+                                  style={{border:"1px solid grey", padding:'1.5%', fontSize:'20px', borderRadius:'10px'}}
+                                  className="w-2/3 mr-2"
+                                />
+                                <SelectBox
+                                  shape="round"
+                                  indicator={
+                                    <Img src="images/img_arrowup.svg" alt="arrow_up" className="h-[20px] w-[20px]" />
+                                  }
+                                  name="Price Dropdown"
+                                  placeholder="Unit"
+
+                                  options={dropDownOptions_2}
+                                  className="border border-solid border-blue_gray-100_01 font-semibold !text-gray-600_02 sm:pr-5 w-1/3 ml-2"
+                                  onChange={handleUnitChange} 
+                                />
+                             </div>) }
+        
+                             {storey.value == "Double Storey" && (
+                              <div className="input-container">
+                                
+                                <input
+                                        shape="round"
+                                        type="number"
+                                        name="Type Input"
+                                        placeholder="Ground Floor Area"
+                                        value={g}
+                                        onChange={handleGChange}
+                                        style={{border:"1px solid rgb(214 214 214)", height:'60px',padding:'1.5%', fontSize:'20px', borderRadius:'10px'}}
+                                        className=" "
+                                      />
+                                  <input
+                                        shape="round"
+                                        type="number"
+                                        name="Type Input"
+                                        placeholder="First Floor Area"
+                                        value={g1}
+                                        onChange={handleG1Change}
+                                        style={{border:"1px solid rgb(214 214 214)", height:'60px',padding:'1.5%', fontSize:'20px', borderRadius:'10px'}}
+                                        className=" "
+                                      />
+                               
+                                  <SelectBox
+                                    shape="round"
+                                    indicator={
+                                      <Img src="images/img_arrowup.svg" alt="arrow_up" className="h-[20px] w-[20px]" />
+                                    }
+                                    name="Price Dropdown"
+                                    placeholder="Unit"
+
+                                    options={dropDownOptions_2}
+                                    className="border border-solid border-blue_gray-100_01 font-semibold !text-gray-600_02 sm:pr-5 min-w-[200px]"
+                                    onChange={handleUnitChange} 
+                                  />
+                              </div>
+                             )}
+
+                            {storey.value == "Triple Storey" && (
+                              <div className=" display flex flex-col gap-5">
+                                  <div className=" input-container">
+                                    
+                                      <input
+                                        shape="round"
+                                        type="number"
+                                        name="Type Input"
+                                        placeholder="Ground Floor Area"
+                                        value={g}
+                                        onChange={handleGChange}
+                                        style={{border:"1px solid rgb(214 214 214)", height:'60px',padding:'1.5%', fontSize:'20px', borderRadius:'10px'}}
+                                        className=" "
+                                      />
+                                      <input
+                                        shape="round"
+                                        type="number"
+                                        name="Type Input"
+                                        placeholder="First Floor Area"
+                                        value={g1}
+                                        onChange={handleG1Change}
+                                        style={{border:"1px solid rgb(214 214 214)", height:'60px',padding:'1.5%', fontSize:'20px', borderRadius:'10px'}}
+                                        className=" "
+                                      />
+                                      <input
+                                        shape="round"
+                                        type="number"
+                                        name="Type Input"
+                                        placeholder="Second Floor Area"
+                                        value={g2}
+                                        onChange={handleG2Change}
+                                        style={{border:"1px solid rgb(214 214 214)", height:'60px',padding:'1.5%', fontSize:'20px', borderRadius:'10px'}}
+                                        className=" input "
+                                      />
+                                  </div>
+                                      <SelectBox
+                                        shape="round"
+                                        indicator={
+                                          <Img src="images/img_arrowup.svg" alt="arrow_up" className="h-[20px] w-[20px]" />
+                                        }
+                                        name="Price Dropdown"
+                                        placeholder="Unit"
+
+                                        options={dropDownOptions_2}
+                                        className="border border-solid border-blue_gray-100_01 font-semibold !text-gray-600_02 sm:pr-5  "
+                                        onChange={handleUnitChange} 
+                                      />
+                                </div>
+                             )}
+
+                            {storey.value == "Four Storey" && (
+                              <div className=" display flex flex-col gap-5">
+                                  <div className=" input-container">
+                                    
+                                      <input
+                                        shape="round"
+                                        type="number"
+                                        name="Type Input"
+                                        placeholder="Ground Floor Area"
+                                        value={g}
+                                        onChange={handleGChange}
+                                        style={{border:"1px solid rgb(214 214 214)", height:'60px',padding:'1.5%', fontSize:'20px', borderRadius:'10px'}}
+                                        className=" "
+                                      />
+                                      <input
+                                        shape="round"
+                                        type="number"
+                                        name="Type Input"
+                                        placeholder="First Floor Area"
+                                        value={g1}
+                                        onChange={handleG1Change}
+                                        style={{border:"1px solid rgb(214 214 214)", height:'60px',padding:'1.5%', fontSize:'20px', borderRadius:'10px'}}
+                                        className=" "
+                                      />
+                                      <input
+                                        shape="round"
+                                        type="number"
+                                        name="Type Input"
+                                        placeholder="Second Floor Area"
+                                        value={g2}
+                                        onChange={handleG2Change}
+                                        style={{border:"1px solid rgb(214 214 214)", height:'60px',padding:'1.5%', fontSize:'20px', borderRadius:'10px'}}
+                                        className=" input "
+                                      />
+                                      <input
+                                        shape="round"
+                                        type="number"
+                                        name="Type Input"
+                                        placeholder="Third Floor Area"
+                                        value={g3}
+                                        onChange={handleG3Change}
+                                        style={{border:"1px solid rgb(214 214 214)", height:'60px',padding:'1.5%', fontSize:'20px', borderRadius:'10px'}}
+                                        className=" input "
+                                      />
+                                  </div>
+                                      <SelectBox
+                                        shape="round"
+                                        indicator={
+                                          <Img src="images/img_arrowup.svg" alt="arrow_up" className="h-[20px] w-[20px]" />
+                                        }
+                                        name="Price Dropdown"
+                                        placeholder="Unit"
+
+                                        options={dropDownOptions_2}
+                                        className="border border-solid border-blue_gray-100_01 font-semibold !text-gray-600_02 sm:pr-5  "
+                                        onChange={handleUnitChange} 
+                                      />
+                                </div>
+                             )}
 
                           </div>
                           <Button
