@@ -12,6 +12,7 @@ import { Analytics } from "@vercel/analytics/react"
 
 import { TabPanel, TabList, Tab, Tabs } from "react-tabs";
 import { number } from "prop-types";
+import data from "../../assets/data/city.json"
 
 
 const dropDownOptions = [
@@ -83,10 +84,12 @@ export default function LandingPagePage() {
 
   useEffect(() => {
     // Fetch city options from the API
-    fetch("https://grihastimation-backend.onrender.com/getcity")
-      .then((response) => response.json())
-      .then((data) => setCityOptions(data))
-      .catch((error) => console.error("Error fetching city data:", error));
+    
+    // fetch("https://grihastimation-backend.onrender.com/getcity")
+    //   .then((response) => response.json())
+    //   .then((data) => setCityOptions(data))
+    //   .catch((error) => console.error("Error fetching city data:", error));
+    setCityOptions(data)
   }, []);
     let area =0
   if(storey.value == "Single Storey"){
