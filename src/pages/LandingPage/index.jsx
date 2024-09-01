@@ -111,7 +111,7 @@ export default function LandingPagePage() {
   const handleSubmit = () => {
     
     
-    fetch("https://grihastimation-backend.onrender.com/getprice", {
+    fetch("https://grihastimation-backend-1.onrender.com/getprice", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
