@@ -36,6 +36,7 @@ export default function LandingPagePage() {
   const [g3,setG3]=useState('')
   const [cityOptions, setCityOptions] = useState([]);
   const [selectedCity, setSelectedCity] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
   const [storey, setStorey] = useState("Single Storey");
   const [unit, setUnit] = useState("sqm");
   const [requestData, setRequestData] = useState(null);
@@ -109,7 +110,7 @@ export default function LandingPagePage() {
   const inputData = { city: selectedCity , storey: storey.value, area: area, unit: unit.value}
 
   const handleSubmit = () => {
-    
+    setIsLoading(true)
     
     fetch("https://grihastimation-backend-1.onrender.com/getprice", {
       method: "POST",
@@ -122,12 +123,14 @@ export default function LandingPagePage() {
       .then((data) => {
         
         setRequestData(data);
+        setIsLoading(false)
         if (costBreakdownRef.current) {
           costBreakdownRef.current.scrollIntoView({ behavior: 'smooth' });
         }
       })
       .catch((error) => {
         console.error("Error:", error);
+        setIsLoading(false)
       });
   };
   
@@ -409,7 +412,7 @@ export default function LandingPagePage() {
                             className="w-full font-bold sm:px-5 bg-orange-100 hover:bg-orange-300 active:bg-orange-400 transition duration-300 ease-in-out transform focus:outline-none"
                             onClick={handleSubmit}
                           >
-                            Enter
+                            {isLoading? "Loading ..." :"Enter"}
                           </Button>
 
 
