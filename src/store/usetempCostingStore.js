@@ -20,14 +20,27 @@ export const usetempCostingStore = create((set, get) => ({
 
   // Initialize with data and calculate total
   setCosting: (data) => {
-    const initialTotal = Object.entries(data)
-      .filter(([key, value]) => key !== 'total' && typeof value === 'object')
-      .reduce((sum, [, section]) => sum + (section.Total || 0), 0);
+    const currentCosting = get().costing;
+    const sum_D = currentCosting.total || data.total;
 
+    // Calculate distribution based on percentages
+    const Distribution = {
+      Foundation_plinth: Math.round(sum_D * 0.18),
+      BrickWork: Math.round(sum_D * 0.23),
+      RCC: Math.round(sum_D * 0.065),
+      Roofing: Math.round(sum_D * 0.21),
+      Door_Window: Math.round(sum_D * 0.19),
+      Flooring: Math.round(sum_D * 0.055),
+      Plastering: Math.round(sum_D * 0.07),
+      Total: Math.round(sum_D) // Add total to match the structure
+    };
+
+    // Set the new state with calculated distribution
     set({ 
       costing: {
         ...data,
-        total: initialTotal
+        Distribution,
+        total: sum_D
       }
     });
   },
@@ -51,11 +64,30 @@ export const usetempCostingStore = create((set, get) => ({
     };
 
     // Update the total property
-    newCosting.total = Object.entries(newCosting)
-      .filter(([key, value]) => key !== 'total' && typeof value === 'object')
+    const newTotal = Object.entries(newCosting)
+      .filter(([key, value]) => key !== 'total' && key !== 'Distribution' && typeof value === 'object')
       .reduce((sum, [, section]) => sum + (section.Total || 0), 0);
 
-    set({ costing: newCosting });
+    // Recalculate Distribution based on new total
+    const Distribution = {
+      Foundation_plinth: Math.round(newTotal * 0.18),
+      BrickWork: Math.round(newTotal * 0.23),
+      RCC: Math.round(newTotal * 0.065),
+      Roofing: Math.round(newTotal * 0.21),
+      Door_Window: Math.round(newTotal * 0.19),
+      Flooring: Math.round(newTotal * 0.055),
+      Plastering: Math.round(newTotal * 0.07),
+      Total: Math.round(newTotal)
+    };
+
+    // Set the new state with updated distribution
+    set({ 
+      costing: {
+        ...newCosting,
+        Distribution,
+        total: newTotal
+      }
+    });
   },
 
   // helper to read a section's Total

@@ -9,7 +9,7 @@ import { usetempCostingStore } from 'store/usetempCostingStore';
 const SECTION_MAP = {
   Material:       'Materials',
   Labour:         'Labour',
-  Utility:        'Utilities',
+  Utility:        'Utilities',  // This was likely causing the issue
   Other_Expanses: 'Other_Expenses',
   Miscellaneous:  'Contingency',
   Distribution:   'Distribution',
@@ -22,6 +22,12 @@ const Row = ({ section, itemKey, value, isFirst, rowSpan }) => {
   const setCosting = usetempCostingStore((state)=> state.setCosting)
   // map to multiplier.json key
   const mulSectionKey = SECTION_MAP[section] || section;
+  
+  // Add debug logging to verify mapping
+  console.log('Section:', section);
+  console.log('Mapped Key:', mulSectionKey);
+  console.log('Item Key:', itemKey);
+  console.log('Multiplier Set:', multiplier[mulSectionKey]?.[itemKey]);
 
   // lookup coefficients, fallback to 1×
   const mSet = multiplier[mulSectionKey]?.[itemKey] || { Low: 1, Mid: 1, High: 1 };
@@ -63,6 +69,8 @@ const Row = ({ section, itemKey, value, isFirst, rowSpan }) => {
 
 const MaterialBreakdown = () => {
   const costing = useCostingStore((s) => s.costing);
+  const tempCosting = usetempCostingStore((s) => s.costing); // Add this line
+  
   if (!costing) {
     return <p>Loading costing data...</p>;
   }
@@ -91,11 +99,8 @@ const MaterialBreakdown = () => {
       />
     ));
 
-    // compute section total: use data.Total if defined, else sum entries
-    const sectionTotal =
-      typeof data.Total === 'number'
-        ? data.Total
-        : entries.reduce((sum, [, v]) => sum + v, 0);
+    // Use tempCosting for the section total instead of data.Total
+    const sectionTotal = tempCosting[sectionKey]?.Total || 0;
 
     rows.push(
       <tr key={`${sectionKey}-total`} className="total-row">
@@ -171,17 +176,7 @@ const MaterialBreakdown = () => {
         </tbody>
       </table>
 
-      {/* DISTRIBUTION */}
-      <table className="cost-table">
-        <thead>
-          <tr>
-            <th>Category</th><th>Item</th><th>Type</th><th>Cost (INR)</th>
-          </tr>
-        </thead>
-        <tbody>
-          {renderTableRows(Distribution, 'Distribution')}
-        </tbody>
-      </table>
+      
     </div>
   );
 };

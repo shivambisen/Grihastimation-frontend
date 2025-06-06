@@ -1,10 +1,10 @@
 import React from 'react'
 import G2 from '../../../assets/GG 2.png'
 import {Img} from '../../../components'
+import { usetempCostingStore } from '../../../store/usetempCostingStore'
 
-const  G_2 = ({requestData}) => {
-
-    const data = requestData.Distribution
+const G_2 = () => {
+  const data = usetempCostingStore(state => state.costing.Distribution)
   return (
     <div><div className='distribution-container_G_2'>
     <div className="distribution-left_G_2">
