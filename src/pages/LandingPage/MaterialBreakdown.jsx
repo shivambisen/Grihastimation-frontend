@@ -65,7 +65,15 @@ const Row = ({ section, itemKey, value, isFirst, rowSpan }) => {
       )}
       <td>{itemKey.replace(/_/g, ' ')}</td>
       <td>
-        <select value={level} onChange={handleLevelChange}>
+        <select 
+          value={level} 
+          onChange={handleLevelChange}
+          style={{
+            paddingRight: '24px',  // Space for arrow
+            width: '100px',        // Fixed width
+            padding: '4px 8px'     // Comfortable padding
+          }}
+        >
           <option value="Low">Low</option>
           <option value="Mid">Mid</option>
           <option value="High">High</option>
