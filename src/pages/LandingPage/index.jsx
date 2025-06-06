@@ -13,6 +13,8 @@ import { Analytics } from "@vercel/analytics/react"
 import { TabPanel, TabList, Tab, Tabs } from "react-tabs";
 import { number } from "prop-types";
 import data from "../../assets/data/city.json"
+import { useCostingStore } from "store/useCostingStore";
+import {usetempCostingStore} from "store/usetempCostingStore"
 
 
 const dropDownOptions = [
@@ -41,8 +43,12 @@ export default function LandingPagePage() {
   const [unit, setUnit] = useState("sqm");
   const [requestData, setRequestData] = useState(null);
   const costBreakdownRef = useRef(null);
-
+  const setCosting = useCostingStore((state)=>state.setCosting)
+  const costing = useCostingStore((state)=>state.costing)
+  const costingtemp = usetempCostingStore((state)=>state.costing)
+  const setCostingtemp = usetempCostingStore((state)=>state.setCosting)
   const navigate = useNavigate();
+  const tempCosting = usetempCostingStore((s) => s.costing);
 
 
   const handleGChange = (e) => {
@@ -123,6 +129,10 @@ export default function LandingPagePage() {
       .then((data) => {
         
         setRequestData(data);
+        setCosting(data)
+        setCostingtemp(data)
+        console.log(costing.total.toLocaleString())
+        
         setIsLoading(false)
         if (costBreakdownRef.current) {
           costBreakdownRef.current.scrollIntoView({ behavior: 'smooth' });
@@ -434,32 +444,30 @@ export default function LandingPagePage() {
         
           <div id="Section-BarGraph" ref={costBreakdownRef} className="container-xs flex justify-center gap-6 md:flex-col md:p-5">
           {requestData && (
+  <div className="flex flex-col gap-[15px] self-stretch">
+    <Heading size="5xl" as="h2" className="leading-[140%] tracking-[-0.72px]">
+      Cost Breakdown
+    </Heading>
+    <Text size="lg" as="p" className="leading-[180%]">
+      The cost of construction is broken down into various categories. Here is a detailed breakdown of the cost of different materials,labour,utilities,etc.
+    </Text>
+  
+    <div className="w-full rounded-[20px] bg-red-100 px-[50px] py-[73px] md:p-6 ">
+      <div className="flex flex-col items-start gap-[49px]">
+        <div className="flex flex-col gap-[15px] self-stretch">
+          <Heading size="5xl" as="h2" className="leading-[140%] tracking-[-0.72px]">
+            Total = {(tempCosting.total || 0).toLocaleString('en-IN')} INR
+          </Heading>
+        </div>
+        <Piechart requestData={tempCosting} className='piechart'/>
+      </div>
+    </div>
+  </div>
+)}
 
-            <div className="flex flex-col gap-[15px] self-stretch">
-              <Heading size="5xl" as="h2" className="leading-[140%] tracking-[-0.72px]">
-                Cost Breakdown
-              </Heading>
-              <Text size="lg" as="p" className="leading-[180%]">
-                The cost of construction is broken down into various categories. Here is a detailed breakdown of the cost of different materials,labour,utilities,etc.
-              </Text>
-            
-            <div className="w-full rounded-[20px] bg-red-100 px-[50px] py-[73px] md:p-6 ">
-              <div className="flex flex-col items-start gap-[49px]">
-                <div className="flex flex-col gap-[15px] self-stretch">
-                  <Heading size="5xl" as="h2" className="leading-[140%] tracking-[-0.72px]">
-                    
-                    Total = {requestData.total.toLocaleString('en-IN')} INR
-                  </Heading>
-                </div>
-                {requestData && <Piechart requestData={requestData} className='piechart'/>}
-              </div>
-            </div>
-          </div>
-            
-          )}
           </div>
           
-          {requestData && <MaterialBreakdown requestData={requestData} />}
+          {requestData && <MaterialBreakdown />}
           
         
 

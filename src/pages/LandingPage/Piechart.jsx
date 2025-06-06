@@ -1,12 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Chart, BarElement, CategoryScale, LinearScale, Tooltip, Legend } from 'chart.js';
 import { Bar } from 'react-chartjs-2';
+import { usetempCostingStore } from 'store/usetempCostingStore';
 
 Chart.register(BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 
 const StackedBarChart = ({ requestData }) => {
+  // Get current values from temp store
+  const tempCosting = usetempCostingStore((s) => s.costing);
+  
+  // Use temp values instead of requestData
+  const data = tempCosting;
 
-  const data = requestData;
   const chartRef = useRef(null);
   let tooltipfont =18;
   let Sizex =18;

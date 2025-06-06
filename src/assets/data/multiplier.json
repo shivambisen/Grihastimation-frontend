@@ -1,0 +1,38 @@
+{
+    "Materials": {
+      "Cement": { "Low": 1, "Mid": 1.16, "High": 1.41 },
+      "Sand": { "Low": 1, "Mid": 1.43, "High": 2.0 },
+      "Brick": { "Low": 1, "Mid": 1.43, "High": 2.14 },
+      "Aggregate_20mm": { "Low": 1, "Mid": 1.33, "High": 2.0 },
+      "Aggregate_40mm": { "Low": 1, "Mid": 1.4, "High": 2.0 },
+      "Steel": { "Low": 1, "Mid": 1.44, "High": 1.89 },
+      "Brick_Aggregate": { "Low": 1, "Mid": 1.43, "High": 2.0 },
+      "Lime": { "Low": 1, "Mid": 1.5, "High": 2.25 },
+      "Timber": { "Low": 1, "Mid": 1.33, "High": 2.22 },
+      "Surkhi": { "Low": 1, "Mid": 1.5, "High": 2.5 },
+      "Primer": { "Low": 1, "Mid": 1.67, "High": 2.67 },
+      "Paint": { "Low": 1, "Mid": 2.0, "High": 4.0 }
+    },
+    "Labour": {
+      "Mason": { "Low": 1, "Mid": 1.33, "High": 1.67 },
+      "Mazdoor": { "Low": 1, "Mid": 1.43, "High": 2.0 },
+      "Painter": { "Low": 1, "Mid": 1.56, "High": 2.22 },
+      "Carpenter": { "Low": 1, "Mid": 1.43, "High": 2.14 },
+      "Blacksmith": { "Low": 1, "Mid": 1.5, "High": 2.0 }
+    },
+    "Utilities": {
+      "Water_Supply": { "Low": 1, "Mid": 2.0, "High": 4.0 },
+      "Sanitation": { "Low": 1, "Mid": 1.67, "High": 2.67 },
+      "Electrification": { "Low": 1, "Mid": 1.67, "High": 2.5 },
+      "Electric_Fitting": { "Low": 1, "Mid": 1.67, "High": 2.67 },
+      "Boundary_Wall": { "Low": 1, "Mid": 1.5, "High": 2.5 }
+    },
+    "Other_Expenses": {
+      "Tools_and_Equipment": { "Low": 1, "Mid": 1.5, "High": 2.5 },
+      "Work_Charges": { "Low": 1, "Mid": 1.67, "High": 2.67 }
+    },
+    "Contingency": {
+      "Charges": { "Low": 1, "Mid": 1.5, "High": 2.0 }
+    }
+  }
+  
