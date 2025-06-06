@@ -143,7 +143,11 @@ export default function LandingPagePage() {
         setIsLoading(false)
       });
   };
-  
+  const handleResetMultipliers = () => {
+    if (costing) {
+      setCostingtemp(costing);
+    }
+  };
  
   return (
     <>
@@ -454,10 +458,18 @@ export default function LandingPagePage() {
   
     <div className="w-full rounded-[20px] bg-red-100 px-[50px] py-[73px] md:p-6 ">
       <div className="flex flex-col items-start gap-[49px]">
-        <div className="flex flex-col gap-[15px] self-stretch">
+        <div className="flex flex-wrap justify-between gap-[15px] self-stretch">
           <Heading size="5xl" as="h2" className="leading-[140%] tracking-[-0.72px]">
             Total = {(tempCosting.total || 0).toLocaleString('en-IN')} INR
           </Heading>
+          <Button
+            onClick={handleResetMultipliers}
+            size="4xl"
+            shape="round"
+            className=" font-bold sm:px-5 bg-orange-100 hover:bg-orange-300 active:bg-orange-400 transition duration-300 ease-in-out transform focus:outline-none"
+            >
+            Reset Multipliers
+          </Button>
         </div>
         <Piechart requestData={tempCosting} className='piechart'/>
       </div>

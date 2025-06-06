@@ -20,27 +20,39 @@ export const usetempCostingStore = create((set, get) => ({
 
   // Initialize with data and calculate total
   setCosting: (data) => {
-    const currentCosting = get().costing;
-    const sum_D = currentCosting.total || data.total;
+    // Calculate section totals
+    const sections = ['Material', 'Labour', 'Utility', 'Other_Expanses', 'Miscellaneous'];
+    const updatedData = { ...data };
 
-    // Calculate distribution based on percentages
+    sections.forEach(section => {
+      if (updatedData[section]) {
+        const sectionTotal = Object.entries(updatedData[section])
+          .filter(([k]) => k !== 'Total')
+          .reduce((sum, [, v]) => sum + (Number(v) || 0), 0);
+        updatedData[section].Total = sectionTotal;
+      }
+    });
+
+    // Calculate Distribution based on total
+    const total = sections.reduce((sum, section) => 
+      sum + (updatedData[section]?.Total || 0), 0);
+
     const Distribution = {
-      Foundation_plinth: Math.round(sum_D * 0.18),
-      BrickWork: Math.round(sum_D * 0.23),
-      RCC: Math.round(sum_D * 0.065),
-      Roofing: Math.round(sum_D * 0.21),
-      Door_Window: Math.round(sum_D * 0.19),
-      Flooring: Math.round(sum_D * 0.055),
-      Plastering: Math.round(sum_D * 0.07),
-      Total: Math.round(sum_D) // Add total to match the structure
+      Foundation_plinth: Math.round(total * 0.18),
+      BrickWork: Math.round(total * 0.23),
+      RCC: Math.round(total * 0.065),
+      Roofing: Math.round(total * 0.21),
+      Door_Window: Math.round(total * 0.19),
+      Flooring: Math.round(total * 0.055),
+      Plastering: Math.round(total * 0.07),
+      Total: Math.round(total)
     };
 
-    // Set the new state with calculated distribution
     set({ 
       costing: {
-        ...data,
+        ...updatedData,
         Distribution,
-        total: sum_D
+        total
       }
     });
   },

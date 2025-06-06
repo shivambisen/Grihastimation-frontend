@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useCostingStore } from 'store/useCostingStore';
 import multiplier          from '../../assets/data/multiplier.json';
 import { usetempCostingStore } from 'store/usetempCostingStore';
@@ -20,6 +20,16 @@ const Row = ({ section, itemKey, value, isFirst, rowSpan }) => {
   const updateCost        = usetempCostingStore((s) => s.updateCost);
   const costing = useCostingStore((state)=> state.costing)
   const setCosting = usetempCostingStore((state)=> state.setCosting)
+  const tempCosting = usetempCostingStore((s) => s.costing);  // Only declare once
+
+  // Add this effect to watch for resets
+  useEffect(() => {
+    // If the current value matches the original value, reset to Low
+    if (tempCosting[section]?.[itemKey] === costing[section]?.[itemKey]) {
+      setLevel('Low');
+    }
+  }, [tempCosting, costing, section, itemKey]);
+
   // map to multiplier.json key
   const mulSectionKey = SECTION_MAP[section] || section;
   
@@ -44,7 +54,6 @@ const Row = ({ section, itemKey, value, isFirst, rowSpan }) => {
   };
 
   // Get current value from temp store
-  const tempCosting = usetempCostingStore((s) => s.costing);
   const currentValue = tempCosting[section]?.[itemKey] || value;
 
   return (
