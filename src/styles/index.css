@@ -121,7 +121,7 @@ input:focus {
 }
 
 .cost-table th {
-  background-color: rgb(255 224 206 );
+  background-color: rgb(255 224 206);
   color: #333;
 }
 
@@ -150,7 +150,61 @@ input:focus {
   width: 20%;
 }
 
+/* Desktop view */
+@media (min-width: 768px) {
+  .cost-table th:first-child,
+  .cost-table td:first-child {
+    width: 30%;
+  }
 
+  .cost-table th:nth-child(2),
+  .cost-table td:nth-child(2) {
+    width: 50%;
+  }
+
+  .cost-table th:last-child,
+  .cost-table td:last-child {
+    width: 20%;
+  }
+}
+
+/* Tablet view */
+@media (max-width: 767px) {
+  .cost-table th,
+  .cost-table td {
+    padding: 6px;
+    font-size: 14px;
+  }
+
+  .cost-table th:first-child,
+  .cost-table td:first-child {
+    width: 25%;
+  }
+
+  .cost-table th:nth-child(2),
+  .cost-table td:nth-child(2) {
+    width: 45%;
+  }
+}
+
+/* Mobile view */
+@media (max-width: 480px) {
+  .cost-table th,
+  .cost-table td {
+    padding: 4px;
+    font-size: 12px;
+  }
+
+  .cost-table th:first-child,
+  .cost-table td:first-child {
+    width: 20%;
+  }
+
+  .cost-table th:nth-child(2),
+  .cost-table td:nth-child(2) {
+    width: 40%;
+  }
+}
 
 .distribution-container_G_1{
   display: flex;

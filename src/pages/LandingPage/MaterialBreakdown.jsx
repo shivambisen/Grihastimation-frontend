@@ -15,6 +15,45 @@ const SECTION_MAP = {
   Distribution:   'Distribution',
 };
 
+const style = document.createElement('style');
+style.textContent = `
+  @media (max-width: 768px) {
+    .cost-table td, .cost-table th {
+      padding: 8px 4px;
+    }
+    .cost-table {
+      font-size: 14px;
+    }
+    .cost-breakup h1 {
+      font-size: 24px;
+      margin: 16px 0;
+    }
+  }
+`;
+document.head.appendChild(style);
+
+const tableStyles = {
+  container: {
+    overflowX: 'auto',
+    width: '100%',
+    margin: '20px 0'
+  },
+  table: {
+    minWidth: '100%',
+    borderCollapse: 'collapse'
+  },
+  select: {
+    paddingRight: '24px',
+    width: '100px',
+    padding: '4px 8px',
+    '@media (max-width: 768px)': {
+      width: '80px',
+      padding: '2px 4px',
+      fontSize: '14px'
+    }
+  }
+};
+
 const Row = ({ section, itemKey, value, isFirst, rowSpan }) => {
   const [level, setLevel] = useState('Low');
   const updateCost        = usetempCostingStore((s) => s.updateCost);
@@ -68,11 +107,7 @@ const Row = ({ section, itemKey, value, isFirst, rowSpan }) => {
         <select 
           value={level} 
           onChange={handleLevelChange}
-          style={{
-            paddingRight: '24px',  // Space for arrow
-            width: '100px',        // Fixed width
-            padding: '4px 8px'     // Comfortable padding
-          }}
+          style={tableStyles.select}
         >
           <option value="Low">Low</option>
           <option value="Mid">Mid</option>
@@ -134,65 +169,74 @@ const MaterialBreakdown = () => {
       <h1>Cost Break-up</h1>
 
       {/* MATERIAL */}
-      <table className="cost-table">
-        <thead>
-          <tr>
-            <th>Category</th><th>Item</th><th>Type</th><th>Cost (INR)</th>
-          </tr>
-        </thead>
-        <tbody>
-          {renderTableRows(Material, 'Material')}
-        </tbody>
-      </table>
+      <div style={tableStyles.container}>
+        <table className="cost-table" style={tableStyles.table}>
+          <thead>
+            <tr>
+              <th>Category</th><th>Item</th><th>Type</th><th>Cost (INR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {renderTableRows(Material, 'Material')}
+          </tbody>
+        </table>
+      </div>
 
       {/* LABOUR */}
-      <table className="cost-table">
-        <thead>
-          <tr>
-            <th>Category</th><th>Item</th><th>Type</th><th>Cost (INR)</th>
-          </tr>
-        </thead>
-        <tbody>
-          {renderTableRows(Labour, 'Labour')}
-        </tbody>
-      </table>
+      <div style={tableStyles.container}>
+        <table className="cost-table" style={tableStyles.table}>
+          <thead>
+            <tr>
+              <th>Category</th><th>Item</th><th>Type</th><th>Cost (INR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {renderTableRows(Labour, 'Labour')}
+          </tbody>
+        </table>
+      </div>
 
       {/* UTILITY */}
-      <table className="cost-table">
-        <thead>
-          <tr>
-            <th>Category</th><th>Item</th><th>Type</th><th>Cost (INR)</th>
-          </tr>
-        </thead>
-        <tbody>
-          {renderTableRows(Utility, 'Utility')}
-        </tbody>
-      </table>
+      <div style={tableStyles.container}>
+        <table className="cost-table" style={tableStyles.table}>
+          <thead>
+            <tr>
+              <th>Category</th><th>Item</th><th>Type</th><th>Cost (INR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {renderTableRows(Utility, 'Utility')}
+          </tbody>
+        </table>
+      </div>
 
       {/* OTHER EXPENSES */}
-      <table className="cost-table">
-        <thead>
-          <tr>
-            <th>Category</th><th>Item</th><th>Type</th><th>Cost (INR)</th>
-          </tr>
-        </thead>
-        <tbody>
-          {renderTableRows(Other_Expanses, 'Other_Expanses')}
-        </tbody>
-      </table>
+      <div style={tableStyles.container}>
+        <table className="cost-table" style={tableStyles.table}>
+          <thead>
+            <tr>
+              <th>Category</th><th>Item</th><th>Type</th><th>Cost (INR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {renderTableRows(Other_Expanses, 'Other_Expanses')}
+          </tbody>
+        </table>
+      </div>
 
       {/* CONTINGENCY */}
-      <table className="cost-table">
-        <thead>
-          <tr>
-            <th>Category</th><th>Item</th><th>Type</th><th>Cost (INR)</th>
-          </tr>
-        </thead>
-        <tbody>
-          {renderTableRows(Miscellaneous, 'Miscellaneous')}
-        </tbody>
-      </table>
-
+      <div style={tableStyles.container}>
+        <table className="cost-table" style={tableStyles.table}>
+          <thead>
+            <tr>
+              <th>Category</th><th>Item</th><th>Type</th><th>Cost (INR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {renderTableRows(Miscellaneous, 'Miscellaneous')}
+          </tbody>
+        </table>
+      </div>
       
     </div>
   );

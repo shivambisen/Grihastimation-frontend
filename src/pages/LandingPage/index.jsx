@@ -443,49 +443,49 @@ export default function LandingPagePage() {
         </div>
 
         {/* how it works section */}
-       {/* how it works section */}
-       
+      {/* how it works section */}
+           
+          
+            <div id="Section-BarGraph" ref={costBreakdownRef} className="container-xs flex justify-center gap-6 md:flex-col md:p-5">
+            {requestData && (
+        <div className="flex flex-col gap-[15px] self-stretch">
+        <Heading size="5xl" as="h2" className="leading-[140%] tracking-[-0.72px]">
+          Cost Breakdown
+        </Heading>
+        <Text size="lg" as="p" className="leading-[180%]">
+          The cost of construction is broken down into various categories. Here is a detailed breakdown of the cost of different materials, labour, utilities, etc.
+        </Text>
         
-          <div id="Section-BarGraph" ref={costBreakdownRef} className="container-xs flex justify-center gap-6 md:flex-col md:p-5">
-          {requestData && (
-  <div className="flex flex-col gap-[15px] self-stretch">
-    <Heading size="5xl" as="h2" className="leading-[140%] tracking-[-0.72px]">
-      Cost Breakdown
-    </Heading>
-    <Text size="lg" as="p" className="leading-[180%]">
-      The cost of construction is broken down into various categories. Here is a detailed breakdown of the cost of different materials,labour,utilities,etc.
-    </Text>
-  
-    <div className="w-full rounded-[20px] bg-red-100 px-[50px] py-[73px] md:p-6 ">
-      <div className="flex flex-col items-start gap-[49px]">
-        <div className="flex flex-wrap justify-between gap-[15px] self-stretch">
-          <Heading size="5xl" as="h2" className="leading-[140%] tracking-[-0.72px]">
+        <div className="w-full rounded-[20px] bg-red-100 px-[50px] py-[73px] md:p-6 ">
+          <div className="flex flex-col items-start gap-[49px]">
+          <div className="flex flex-wrap justify-between gap-[15px] self-stretch">
+            <Heading size="5xl" as="h2" className="leading-[140%] tracking-[-0.72px]">
             Total = {(tempCosting.total || 0).toLocaleString('en-IN')} INR
-          </Heading>
-          <Button
+            </Heading>
+            <Button
             onClick={handleResetMultipliers}
             size="4xl"
             shape="round"
-            className=" font-bold sm:px-5 bg-orange-100 hover:bg-orange-300 active:bg-orange-400 transition duration-300 ease-in-out transform focus:outline-none"
+            className="font-bold sm:px-5 bg-orange-100 hover:bg-orange-300 active:bg-orange-400 transition duration-300 ease-in-out transform focus:outline-none md:w-full"
             >
             Reset Multipliers
-          </Button>
-        </div>
-        <Piechart requestData={tempCosting} className='piechart'/>
-      </div>
-    </div>
-  </div>
-)}
-
+            </Button>
           </div>
-          
-          {requestData && <MaterialBreakdown />}
-          
-        
+          <Piechart requestData={tempCosting} className='piechart'/>
+          </div>
+        </div>
+        </div>
+      )}
 
-        
-       
-        {/* latest news section */}
+            </div>
+            
+            {requestData && <MaterialBreakdown />}
+            
+          
+
+          
+           
+          {/* latest news section */}
         {requestData &&(
         <div className="flex justify-center self-stretch bg-gray-800 py-[120px] md:py-5">
           <div className="container-xs flex flex-col gap-[118px] md:gap-[88px] md:p-5 sm:gap-[59px]">

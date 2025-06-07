@@ -1,0 +1,12 @@
+@media (max-width: 768px) {
+  .cost-table td, .cost-table th {
+    padding: 8px 4px;
+  }
+  .cost-table {
+    font-size: 14px;
+  }
+  .cost-breakup h1 {
+    font-size: 24px;
+    margin: 16px 0;
+  }
+}
